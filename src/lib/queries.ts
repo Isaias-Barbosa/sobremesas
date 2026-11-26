@@ -1,10 +1,14 @@
 import { desc, eq } from "drizzle-orm";
 
 import { getDb } from "@/lib/db";
-import { customers, desserts, orders } from "@/lib/db/schema";
+import { appUsers, customers, desserts, orders } from "@/lib/db/schema";
 import type { CustomerRow, DessertRow, OrderDetails } from "@/lib/models";
 import { getOrderMetrics, isActive } from "@/lib/order-utils";
 import { formatDate } from "@/lib/utils";
+
+export async function getAppUsers() {
+  return getDb().query.appUsers.findMany({ orderBy: [appUsers.name] });
+}
 
 export async function getDesserts(options?: { onlyActive?: boolean }): Promise<DessertRow[]> {
   const db = getDb();

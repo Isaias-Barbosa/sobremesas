@@ -2,12 +2,13 @@ import { redirect } from "next/navigation";
 import { CakeSlice } from "lucide-react";
 
 import { LoginForm } from "@/components/login-form";
-import { isAuthenticated } from "@/lib/auth";
+import { getCurrentUser, hasUsers } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
 export default async function LoginPage() {
-  if (await isAuthenticated()) redirect("/");
+  if (await getCurrentUser()) redirect("/");
+  if (!(await hasUsers())) redirect("/setup");
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-cream px-4">

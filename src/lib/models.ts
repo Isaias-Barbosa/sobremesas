@@ -1,5 +1,6 @@
-import type { customers, desserts, orderItems, orders, payments } from "@/lib/db/schema";
+import type { appUsers, customers, desserts, orderItems, orders, payments } from "@/lib/db/schema";
 
+export type AppUserRow = typeof appUsers.$inferSelect;
 export type CustomerRow = typeof customers.$inferSelect;
 export type DessertRow = typeof desserts.$inferSelect;
 export type OrderRow = typeof orders.$inferSelect;

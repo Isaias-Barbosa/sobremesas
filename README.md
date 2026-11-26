@@ -10,7 +10,7 @@ Sistema para controlar encomendas sob encomenda, clientes, sobremesas e pagament
 - **Clientes:** reaproveitamento pelo telefone, histórico de pedidos, total pago e saldo pendente.
 - **Sobremesas:** catálogo com preço, tamanho descrito no anúncio e foto.
 - **Financeiro:** total recebido, entradas, quitações, a receber e histórico de pagamentos.
-- **Acesso:** uma única senha para as duas pessoas que usam o sistema (definida em `APP_PASSWORD`).
+- **Acesso:** contas com e-mail e senha salvas no banco. Na primeira entrada você cria a conta em `/setup`; depois pode criar outra conta e trocar senhas em **Conta**.
 
 ## Catálogo importado do anúncio
 
@@ -40,12 +40,7 @@ Sistema para controlar encomendas sob encomenda, clientes, sobremesas e pagament
    ```
 
    - `DATABASE_URL`: string de conexão do Neon (ver abaixo). Para teste local com Postgres na sua máquina, pode usar `postgresql://postgres@localhost:5432/sobremesas_test`.
-   - `APP_PASSWORD`: senha de acesso ao sistema.
-   - `SESSION_SECRET`: chave aleatória. Gere com:
-
-     ```bash
-     node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-     ```
+   - Não existem mais `APP_PASSWORD` nem `SESSION_SECRET`: as contas e senhas são criadas no próprio sistema.
 
 3. Crie as tabelas e importe o catálogo:
 
@@ -60,7 +55,7 @@ Sistema para controlar encomendas sob encomenda, clientes, sobremesas e pagament
    npm run dev
    ```
 
-   Abra http://localhost:3000 e entre com a senha configurada.
+   Abra http://localhost:3000. Na primeira vez, o site abre a tela de criação da conta (nome, e-mail e senha). Depois é só entrar com essa conta.
 
 Comandos úteis: `npm run typecheck`, `npm run lint`, `npm run build`, `npm run db:studio`.
 
@@ -81,16 +76,12 @@ Comandos úteis: `npm run typecheck`, `npm run lint`, `npm run build`, `npm run 
 
 ### 2. Código no GitHub
 
-1. Crie um repositório privado no GitHub.
-2. Na pasta do projeto:
+O repositório já existe em `https://github.com/Isaias-Barbosa/sobremesas`. Para enviar alterações:
 
    ```bash
-   git init
    git add .
-   git commit -m "Primeira versão do sistema de sobremesas"
-   git remote add origin https://github.com/SEU-USUARIO/SEU-REPO.git
-   git branch -M main
-   git push -u origin main
+   git commit -m "Descrição da alteração"
+   git push
    ```
 
    O `.env.local` não vai para o GitHub (já está no `.gitignore`).
@@ -99,35 +90,36 @@ Comandos úteis: `npm run typecheck`, `npm run lint`, `npm run build`, `npm run 
 
 1. Acesse https://vercel.com → **Add New... → Project** → importe o repositório.
 2. O Vercel reconhece automaticamente o Next.js. Não precisa mudar build nem diretório.
-3. Em **Environment Variables**, cadastre as mesmas três variáveis do `.env.local`:
+3. Em **Environment Variables**, cadastre apenas:
 
    | Nome | Valor |
    | --- | --- |
    | `DATABASE_URL` | connection string pooled do Neon |
-   | `APP_PASSWORD` | senha de acesso |
-   | `SESSION_SECRET` | chave aleatória longa |
+
+   Se você tinha cadastrado `APP_PASSWORD` ou `SESSION_SECRET`, pode apagá-los — o sistema não usa mais nenhum dos dois.
 
 4. Clique em **Deploy**.
-5. Abra o domínio gerado, entre com a senha e faça uma encomenda de teste.
-
-> Se trocar `SESSION_SECRET` ou `APP_PASSWORD` depois de publicar, faça um novo deploy e todos os usuários precisarão entrar novamente.
+5. Abra o domínio gerado: na primeira vez será pedido para criar a conta (nome, e-mail e senha). Crie a sua e, se quiser, crie uma segunda conta para sua esposa em **Conta → Adicionar outra pessoa**.
+6. Lembre-se de rodar `npm run db:push` com a `DATABASE_URL` de produção antes do primeiro acesso (isso cria a tabela de usuários no Neon).
 
 ## Como usar no dia a dia
 
-1. Cliente liga → **Nova encomenda**.
-2. Informe nome/telefone, escolha a sobremesa (ou várias), quantidade, entrega e observações.
-3. Se o Pix/cartão da entrada já chegou, marque **A entrada de 50% já foi paga** e escolha a forma. O sistema calcula 50% do total (com desconto aplicado).
-4. Quando o pedido for feito, abra a encomenda e registre o **resto** em **Registrar pagamento**. O status muda automaticamente para "Quitada" quando o saldo chega a zero.
-5. Atualize o status da encomenda (Em produção → Pronta → Entregue) na página de detalhes.
+1. Entre com seu e-mail e senha (ou crie a conta na primeira vez).
+2. Cliente liga → **Nova encomenda**.
+3. Informe nome/telefone, escolha a sobremesa (ou várias), quantidade, entrega e observações.
+4. Se o Pix/cartão da entrada já chegou, marque **A entrada de 50% já foi paga** e escolha a forma. O sistema calcula 50% do total (com desconto aplicado).
+5. Quando o pedido for feito, abra a encomenda e registre o **resto** em **Registrar pagamento**. O status muda automaticamente para "Quitada" quando o saldo chega a zero.
+6. Atualize o status da encomenda (Em produção → Pronta → Entregue) na página de detalhes.
 
 Cancelamento em cima da hora e a política de 24 horas do anúncio podem ser anotados no campo **Observações** da encomenda; o sistema não altera valores automaticamente nesses casos.
 
 ## Estrutura
 
 ```
-src/app/(app)/        páginas protegidas por senha (dashboard, encomendas, clientes, sobremesas, financeiro)
-src/app/actions/      server actions (criar/editar/excluir e pagamentos)
-src/lib/db/schema.ts  tabelas: customers, desserts, orders, order_items, payments
+src/app/(app)/        páginas protegidas por login (dashboard, encomendas, clientes, sobremesas, financeiro, conta)
+src/app/setup/        primeira configuração: criação da primeira conta
+src/app/actions/      server actions (contas, encomendas, pagamentos etc.)
+src/lib/db/schema.ts  tabelas: app_users, customers, desserts, orders, order_items, payments
 src/lib/queries.ts    consultas e indicadores
 scripts/seed.ts       catálogo inicial
 drizzle/              migração SQL gerada (opcional; o dia a dia usa db:push)

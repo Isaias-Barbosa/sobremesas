@@ -7,6 +7,7 @@ import {
   ClipboardList,
   LayoutDashboard,
   LogOut,
+  UserCog,
   Users,
   Wallet,
 } from "lucide-react";
@@ -19,6 +20,7 @@ const links = [
   { href: "/clientes", label: "Clientes", icon: Users },
   { href: "/sobremesas", label: "Sobremesas", icon: CakeSlice },
   { href: "/financeiro", label: "Financeiro", icon: Wallet },
+  { href: "/conta", label: "Conta", icon: UserCog },
 ];
 
 export function Nav() {
