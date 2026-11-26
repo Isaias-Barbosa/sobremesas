@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff8ef;
+  --color-paper: #fffdf9;
+  --color-cocoa: #3d140d;
+  --color-cocoa-light: #6b4438;
+  --color-caramel: #d99436;
+  --color-caramel-light: #f4b854;
+  --color-berry: #9c2f55;
+  --color-mint: #2f7d65;
+  --color-line: #ecdcc9;
+}
+
+@theme inline {
+  --font-sans: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-cream);
+  color: var(--color-cocoa);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.card {
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background-color: var(--color-paper);
+  box-shadow: 0 2px 10px rgb(61 20 13 / 4%);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-cocoa-light);
+}
+
+.field-input {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 0.65rem;
+  background-color: #fff;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--color-cocoa);
+  outline: none;
+}
+
+.field-input:focus {
+  border-color: var(--color-caramel);
+  box-shadow: 0 0 0 3px rgb(217 148 54 / 15%);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.65rem;
+  background-color: var(--color-cocoa);
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff8ef;
+  transition: opacity 0.15s ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.88;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.65rem;
+  background-color: #fff;
+  padding: 0.6rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-cocoa);
+  transition: background 0.15s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-cream);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+}
