@@ -43,8 +43,11 @@ export function Nav() {
               <Link
                 key={href}
                 href={href}
-                className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                  active ? "bg-cocoa text-cream" : "text-cocoa-light hover:bg-cream hover:text-cocoa"
+                aria-current={active ? "page" : undefined}
+                className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition-colors ${
+                  active
+                    ? "bg-cocoa font-semibold text-cream"
+                    : "font-medium text-cocoa-light hover:bg-cream hover:text-cocoa"
                 }`}
               >
                 <Icon className="h-4 w-4" />
